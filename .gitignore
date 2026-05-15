@@ -47,3 +47,29 @@ next-env.d.ts
 
 # Local temp files
 temp/
+
+# --- the-four-systems ---
+# Local credentials, never commit
+.mcp.json
+
+# Private business context (8 files per System 0)
+context/
+!context-templates/
+
+# Per-run state and outputs
+state/.lock
+state/agent-log.json
+output/
+reports/
+logs/
+/tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Misc
+*.log
