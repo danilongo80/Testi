@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Yeppon.it — Audit Core Web Vitals (focus INP) — 19 maggio 2026</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121933; --panel2:#1a2247; --ink:#e8ecf7; --muted:#9aa4c7;
+    --accent:#6ea8ff; --good:#22c55e; --ni:#f59e0b; --poor:#ef4444; --border:#2a335c;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:48px 24px 80px}
+  header{display:flex;flex-direction:column;gap:8px;margin-bottom:32px}
+  header .kicker{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  header h1{font-size:30px;margin:4px 0 0;line-height:1.2}
+  header .sub{color:var(--muted);font-size:14px}
+  .verdict{background:linear-gradient(135deg,#1a2247,#101736);border:1px solid var(--border);border-radius:14px;padding:22px 24px;margin:20px 0 36px;display:flex;gap:18px;align-items:flex-start}
+  .verdict .dot{width:14px;height:14px;border-radius:50%;background:var(--ni);box-shadow:0 0 0 6px rgba(245,158,11,.18);margin-top:6px;flex:0 0 auto}
+  .verdict h2{margin:0 0 6px;font-size:20px}
+  .verdict p{margin:0;color:var(--ink)}
+  section{margin:42px 0}
+  h2.sec{font-size:20px;margin:0 0 14px;border-left:4px solid var(--accent);padding-left:12px}
+  h3{font-size:16px;margin:24px 0 8px;color:#cfd6ee}
+  .grid{display:grid;gap:14px}
+  .cards{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+  .card .label{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .card .value{font-size:26px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+  .card .extra{font-size:12px;color:var(--muted);margin-top:4px}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:.04em}
+  .b-good{background:rgba(34,197,94,.15);color:#7ee2a5;border:1px solid rgba(34,197,94,.35)}
+  .b-ni{background:rgba(245,158,11,.15);color:#fcd38a;border:1px solid rgba(245,158,11,.4)}
+  .b-poor{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:14px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+  thead th{background:var(--panel2);font-weight:600;color:#cfd6ee;font-size:13px;letter-spacing:.03em}
+  tbody tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+  code,kbd{font-family:var(--mono);background:#0f1530;border:1px solid var(--border);padding:1px 6px;border-radius:6px;font-size:12.5px;color:#cdd5f1}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-top:8px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+  ol.recs li{margin:8px 0}
+  ol.recs li .pri{display:inline-block;width:24px;height:24px;border-radius:50%;background:#252e5f;color:#fff;font-weight:700;text-align:center;line-height:24px;margin-right:8px;font-size:12px}
+  .callout{background:#101638;border:1px dashed var(--border);border-radius:10px;padding:14px 16px;color:#cdd5f1;font-size:14px}
+  .small{font-size:12.5px;color:var(--muted)}
+  footer{margin-top:60px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--border);padding-top:18px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:780px){.row2{grid-template-columns:1fr}}
+  .bar{display:block;background:#0f1530;border-radius:6px;height:8px;overflow:hidden;border:1px solid var(--border)}
+  .bar > i{display:block;height:100%}
+  .bar-good > i{background:var(--good)}
+  .bar-ni > i{background:var(--ni)}
+  .bar-poor > i{background:var(--poor)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="kicker">Audit Core Web Vitals — focus INP</span>
+  <h1>Yeppon.it — pagine <code>/collections/*</code></h1>
+  <span class="sub">Report generato il 19 maggio 2026 · Field data CrUX (28 gg) + Lab Lighthouse · 6 audit PSI (5 collection mobile + telefonia desktop)</span>
+</header>
+
+<div class="verdict">
+  <div class="dot"></div>
+  <div>
+    <h2>Verdetto: INP mobile sopra soglia, recuperabile</h2>
+    <p>INP mobile p75 = <strong>235 ms</strong> ("Needs Improvement", soglia Good ≤ 200 ms). Desktop OK (100 ms). LCP, CLS e TTFB sul campo sono nel verde. Il colpevole è <strong>JS di terze parti che blocca il main thread per 2-3 s su mobile</strong>, dominato dal widget chatbot <em>Orygo</em> e dal tracker Shopify <code>/yiow/</code>. Manca solo ~35 ms al verde: con i quick win indicati è recuperabile.</p>
+  </div>
+</div>
+
+<section>
+  <h2 class="sec">1 · Sintesi Field Data (CrUX, utenti reali — origin yeppon.it)</h2>
+  <p class="small">Le singole URL <code>/collections/&lt;slug&gt;</code> non hanno traffico sufficiente per un dataset CrUX dedicato, quindi PSI restituisce i valori origin-level. Le pagine collection sono comunque tra le più visitate del sito, e i lab data per URL mostrano profili JS sovrapponibili: la criticità è di template/piattaforma.</p>
+  <div class="grid cards" style="margin-top:14px">
+    <div class="card">
+      <div class="label">INP mobile p75</div>
+      <div class="value" style="color:#fcd38a">235 ms</div>
+      <div class="extra"><span class="badge b-ni">Needs improvement</span> · soglia good ≤ 200 ms</div>
+    </div>
+    <div class="card">
+      <div class="label">INP desktop p75</div>
+      <div class="value" style="color:#7ee2a5">100 ms</div>
+      <div class="extra"><span class="badge b-good">Good</span></div>
+    </div>
+    <div class="card">
+      <div class="label">LCP mobile p75</div>
+      <div class="value" style="color:#7ee2a5">1 648 ms</div>
+      <div class="extra"><span class="badge b-good">Good</span> · soglia ≤ 2 500 ms</div>
+    </div>
+    <div class="card">
+      <div class="label">CLS mobile p75</div>
+      <div class="value" style="color:#7ee2a5">0.01</div>
+      <div class="extra"><span class="badge b-good">Good</span> · soglia ≤ 0.10</div>
+    </div>
+    <div class="card">
+      <div class="label">TTFB mobile p75</div>
+      <div class="value" style="color:#7ee2a5">630 ms</div>
+      <div class="extra"><span class="badge b-good">Good</span> · soglia ≤ 800 ms</div>
+    </div>
+    <div class="card">
+      <div class="label">FCP mobile p75</div>
+      <div class="value" style="color:#7ee2a5">1 345 ms</div>
+      <div class="extra"><span class="badge b-good">Good</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">2 · Lab Data Lighthouse per pagina (mobile, Moto G Power emulato)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Collection</th>
+        <th class="num">Perf</th>
+        <th class="num">LCP</th>
+        <th class="num">TBT (proxy INP)</th>
+        <th class="num">TTI</th>
+        <th class="num">Long tasks</th>
+        <th class="num">JS exec</th>
+        <th class="num">Main-thread</th>
+        <th class="num">Peso totale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>/telefonia</td><td class="num">28</td><td class="num">5.7 s</td><td class="num" style="color:#fca5a5">1 620 ms</td><td class="num">30.8 s</td><td class="num">20</td><td class="num">4.3 s</td><td class="num">7.3 s</td><td class="num">5.5 MB</td></tr>
+      <tr><td>/fotocamere-digitali</td><td class="num">23</td><td class="num">4.4 s</td><td class="num" style="color:#fca5a5">2 491 ms</td><td class="num">32.9 s</td><td class="num">20</td><td class="num">5.4 s</td><td class="num">9.8 s</td><td class="num">5.9 MB</td></tr>
+      <tr><td>/server</td><td class="num">24</td><td class="num">4.3 s</td><td class="num" style="color:#fca5a5">3 363 ms</td><td class="num">30.7 s</td><td class="num">20</td><td class="num">6.9 s</td><td class="num">12.1 s</td><td class="num">5.4 MB</td></tr>
+      <tr><td>/microfoni</td><td class="num">31</td><td class="num">4.3 s</td><td class="num" style="color:#fca5a5">3 549 ms</td><td class="num">30.1 s</td><td class="num">20</td><td class="num">6.2 s</td><td class="num">11.8 s</td><td class="num">5.5 MB</td></tr>
+      <tr><td>/elettrodomestici</td><td class="num">10</td><td class="num">16.2 s</td><td class="num" style="color:#fca5a5">1 532 ms</td><td class="num">30.3 s</td><td class="num">20</td><td class="num">3.9 s</td><td class="num">7.4 s</td><td class="num">5.6 MB</td></tr>
+      <tr style="background:#0e1432"><td>/telefonia (desktop)</td><td class="num">50</td><td class="num">1.5 s</td><td class="num" style="color:#fcd38a">1 090 ms</td><td class="num">6.8 s</td><td class="num">19</td><td class="num">3.1 s</td><td class="num">6.1 s</td><td class="num">5.5 MB</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:8px">Soglia TBT "Good" Lighthouse = ≤ 200 ms. Le collection mobile sono <strong>8-17× sopra</strong> la soglia. Il CLS lab è peggiore del CLS field (0.26-0.60) per via di banner cookie/widget che fanno shift solo al primo caricamento: gli utenti reali vedono 0.01 sul p75.</p>
+</section>
+
+<section>
+  <h2 class="sec">3 · Le long task che fanno saltare l'INP</h2>
+  <p>Lighthouse rileva 20 long task per pagina (cap del report). Le tre più gravi su <code>/collections/telefonia</code> mobile:</p>
+  <table>
+    <thead>
+      <tr>
+        <th class="num">Durata</th>
+        <th class="num">Quando (dall'inizio del load)</th>
+        <th>Script responsabile</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num" style="color:#fca5a5"><strong>656 ms</strong></td>
+        <td class="num">32.9 s</td>
+        <td><code>orygofrontend-production.up.railway.app/.../widget/[agent_id].js</code></td>
+      </tr>
+      <tr>
+        <td class="num" style="color:#fca5a5"><strong>569 ms</strong></td>
+        <td class="num">28.2 s</td>
+        <td><code>orygofrontend-production.up.railway.app/.../_app.js</code></td>
+      </tr>
+      <tr>
+        <td class="num" style="color:#fcd38a"><strong>332 ms</strong></td>
+        <td class="num">24.5 s</td>
+        <td><code>yeppon.it/yiow/...</code> (Shopify Web Pixels Manager tunneled)</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="callout" style="margin-top:12px">
+    Tutte e tre sono sopra la soglia INP "Good" di 200 ms. <strong>Qualsiasi tap dell'utente che cade nell'intervallo 24-33 s di caricamento produce un INP da 300-700 ms.</strong> Sui dispositivi reali medi i tempi sono inferiori, ma il pattern si conserva e spinge il p75 sopra 200.
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">4 · Top consumatori di main thread (somma su 5 collection mobile)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Origine / Script</th>
+        <th>Cosa è</th>
+        <th class="num">Scripting medio</th>
+        <th>Spreco / note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>orygofrontend-production.up.railway.app</code></td>
+        <td>Chatbot/widget "Orygo" — app Next.js esterna su Railway</td>
+        <td class="num" style="color:#fca5a5"><strong>~1 600 ms</strong></td>
+        <td>159 KB JS, <strong>63% non usato</strong> sulla pagina</td>
+      </tr>
+      <tr>
+        <td><code>yeppon.it/yiow/</code></td>
+        <td>Shopify Web Pixels Manager (tunneled sotto il dominio Yeppon)</td>
+        <td class="num" style="color:#fca5a5"><strong>~1 100 ms</strong></td>
+        <td>82 KB, 44% non usato</td>
+      </tr>
+      <tr>
+        <td><code>yeppon.it/cdn/wpm/</code></td>
+        <td>Shopify Pixel Manager (analytics)</td>
+        <td class="num">~150 ms</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><code>cdn.iubenda.com</code></td>
+        <td>Cookie consent (CMP)</td>
+        <td class="num">~130 ms</td>
+        <td>costante in ogni collection</td>
+      </tr>
+      <tr>
+        <td><code>js.klarna.com</code></td>
+        <td>Payment SDK (presente su /telefonia)</td>
+        <td class="num">~150 ms</td>
+        <td>94 KB, 53% non usato</td>
+      </tr>
+      <tr>
+        <td><code>googletagmanager.com</code></td>
+        <td>Google Tag Manager</td>
+        <td class="num">—</td>
+        <td>102 KB, <strong>caricato 2 volte</strong> (<code>?id=...</code> e <code>?id=...&amp;l=dataLayer</code>)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2 class="sec">5 · Quick wins per portare l'INP nel verde</h2>
+  <ol class="recs" style="list-style:none;padding-left:0">
+    <li><span class="pri">1</span><strong>Defer / lazy-load il widget Orygo</strong> — non serve all'hydration iniziale. Caricarlo dopo il primo <em>input</em> dell'utente o dentro <code>requestIdleCallback</code>. Stima: −600 a −1 200 ms di TBT, INP probabile 235 → ~180 ms.</li>
+    <li><span class="pri">2</span><strong>Rimuovere il caricamento duplicato di GTM</strong> (<code>gtm.js?id=GTM-MHR5T9C</code> e <code>gtm.js?id=GTM-MHR5T9C&amp;l=dataLayer</code>). Stima: −100 KB JS, −200 ms scripting.</li>
+    <li><span class="pri">3</span><strong>Code-split Orygo</strong>: il bundle <code>_app.js</code> contiene 159 KB di cui 63% inutilizzato. Caricarlo solo quando l'utente apre la chat.</li>
+    <li><span class="pri">4</span><strong>Klarna SDK</strong> solo sulle PDP con messaging Klarna, non sulle collection. −94 KB, −150 ms.</li>
+    <li><span class="pri">5</span><strong>Iubenda CMP</strong>: modalità <code>async</code> + core minimo, niente blocking-load.</li>
+    <li><span class="pri">6</span><strong>Spezzare le long task &gt; 200 ms</strong> sugli event handler dei filtri sfaccettati / sort / add-to-cart inline con <code>scheduler.yield()</code> o <code>setTimeout(...,0)</code>. È il fix che protegge l'INP <em>dopo</em> il load (quello peggiore dal punto di vista utente).</li>
+    <li><span class="pri">7</span><strong>CLS lab 0.26-0.60</strong>: riservare dimensioni esplicite per banner cookie e per la prima riga di product card. Sul campo CLS è ottimo (0.01), ma il rischio aumenta su dispositivi lenti.</li>
+  </ol>
+</section>
+
+<section>
+  <h2 class="sec">6 · Note metodologiche</h2>
+  <ul>
+    <li><strong>CrUX URL-level → origin-level</strong>: nessuna delle 5 collection ha traffico per-URL sopra la soglia di pubblicazione CrUX; PSI restituisce per default i valori origin. Per granularità per-URL servono CrUX su BigQuery oppure RUM proprietario (web-vitals.js, SpeedCurve, DebugBear).</li>
+    <li><strong>Lab vs Field</strong>: Lighthouse usa CPU 4× throttling + 3G Slow. Gli utenti reali medi vedono numeri migliori (TBT lab 3 s ↔ INP field 235 ms). Il <em>trend</em> resta affidabile.</li>
+    <li><strong>INP è metrica di interazione</strong>: per attribuire i worst-case su pagina live serve Long Animation Frames API (LoAF) in RUM o Performance.measure su event handler dei filtri.</li>
+    <li><strong>Periodo CrUX</strong>: ultimi 28 giorni rolling, dato 75° percentile globale Chrome (HTTPS, opt-in).</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="sec">7 · Riferimenti</h2>
+  <ul>
+    <li><a href="https://web.dev/articles/inp">Interaction to Next Paint (INP) — web.dev</a></li>
+    <li><a href="https://developers.google.com/search/blog/2023/05/introducing-inp">Introducing INP to Core Web Vitals — Google Search Central</a></li>
+    <li><a href="https://www.debugbear.com/docs/metrics/interaction-to-next-paint">Measure &amp; Optimize INP — DebugBear</a></li>
+    <li><a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fwww.yeppon.it%2Fcollections%2Ftelefonia&form_factor=mobile">Apri il report PSI live — /collections/telefonia mobile</a></li>
+    <li><a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fwww.yeppon.it%2Fcollections%2Felettrodomestici&form_factor=mobile">Apri il report PSI live — /collections/elettrodomestici mobile</a></li>
+  </ul>
+</section>
+
+<footer>
+  Generato il 19/05/2026 sul branch <code>claude/yeppon-core-web-vitals-nJgpz</code>. Dati: PageSpeed Insights API v5 + CrUX (28 gg). Strategia: <code>mobile</code> + <code>desktop</code> per /telefonia, <code>mobile</code> per le altre. Per dataset estesi (storia trimestrale per URL) consigliato accesso a <code>chrome-ux-report</code> su BigQuery o RUM lato Yeppon.
+</footer>
+
+</div>
+</body>
+</html>
